@@ -1,0 +1,10 @@
+[project]
+name = "sortwords-cli"
+version = "0.1.0"
+description = "Sort words by length, then alphabetically."
+authors = [{ name = "Felix Hartmann" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+sortwords = "sortwords.cli:main"
