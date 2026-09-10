@@ -1,7 +1,7 @@
 import io
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from sortwords.cli import build_parser, main
@@ -65,3 +65,12 @@ class CliTests(unittest.TestCase):
     def test_parser_defaults_to_forward_sort(self):
         args = build_parser().parse_args(['words.txt'])
         self.assertFalse(args.reverse)
+
+    def test_missing_file_reports_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = Path(tmp) / 'missing.txt'
+            error = io.StringIO()
+            with redirect_stderr(error):
+                code = main([str(missing)])
+        self.assertEqual(code, 2)
+        self.assertIn('sortwords:', error.getvalue())

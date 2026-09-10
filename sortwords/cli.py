@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 from .core import read_words, sort_words
@@ -28,7 +29,11 @@ def main(argv: list[str] | None = None) -> int:
     '''Run the sorter and return a process exit code.'''
     parser = build_parser()
     args = parser.parse_args(argv)
-    words = read_words(args.path)
+    try:
+        words = read_words(args.path)
+    except OSError as exc:
+        print(f'sortwords: {exc}', file=sys.stderr)
+        return 2
     for word in sort_words(words, reverse=args.reverse):
         print(word)
     return 0
