@@ -29,6 +29,10 @@ class SortWordsTests(unittest.TestCase):
         words = ['fig', 'fig', 'kiwi']
         self.assertEqual(sort_words(words), ['fig', 'fig', 'kiwi'])
 
+    def test_reverse_keeps_duplicate_input_order(self):
+        words = ['fig', 'fig', 'kiwi']
+        self.assertEqual(sort_words(words, reverse=True), ['kiwi', 'fig', 'fig'])
+
     def test_sort_text_reads_tokens(self):
         self.assertEqual(sort_text('bbb a cc'), ['a', 'cc', 'bbb'])
 
